@@ -1,0 +1,24 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- V9Soft marka vurgusu (tüm temalarda aynı) -->
+    <SolidColorBrush x:Key="Accent" Color="#EA6618" />
+    <SolidColorBrush x:Key="AccentHover" Color="#F7A51B" />
+    <SolidColorBrush x:Key="AccentPressed" Color="#D93A0E" />
+    <SolidColorBrush x:Key="OnAccent" Color="#FFFFFF" />
+
+    <!-- Koyu tema yüzeyleri -->
+    <SolidColorBrush x:Key="WindowBg" Color="#1E1E23" />
+    <SolidColorBrush x:Key="PanelBg" Color="#26262C" />
+    <SolidColorBrush x:Key="CardBg" Color="#2D2D35" />
+    <SolidColorBrush x:Key="CardHover" Color="#35353F" />
+    <SolidColorBrush x:Key="ControlBg" Color="#33333B" />
+    <SolidColorBrush x:Key="Border" Color="#3A3A44" />
+
+    <SolidColorBrush x:Key="FgPrimary" Color="#F3F4F6" />
+    <SolidColorBrush x:Key="FgSecondary" Color="#B8BAC2" />
+    <SolidColorBrush x:Key="FgMuted" Color="#6B7280" />
+
+    <SolidColorBrush x:Key="Selection" Color="#3A2A1E" />
+
+</ResourceDictionary>

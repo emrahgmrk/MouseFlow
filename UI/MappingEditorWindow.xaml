@@ -1,0 +1,54 @@
+<Window x:Class="MouseFlow.UI.MappingEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Eylem Ata" Width="460" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        UseLayoutRounding="True"
+        Background="{DynamicResource WindowBg}"
+        Icon="/MouseFlow;component/Assets/app.ico">
+
+    <StackPanel Margin="22">
+        <TextBlock x:Name="HeaderText" FontSize="18" FontWeight="Bold" Margin="0,0,0,4" />
+        <TextBlock Text="Bu düğmeye kısa ve uzun basma için ayrı eylemler atayın."
+                   Foreground="{DynamicResource FgSecondary}" FontSize="12"
+                   TextWrapping="Wrap" Margin="0,0,0,16" />
+
+        <!-- Kısa basma -->
+        <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="KISA BASMA" Style="{StaticResource SectionHeader}" />
+                <ComboBox x:Name="ShortAction"
+                          SelectionChanged="ShortAction_SelectionChanged" />
+                <TextBox x:Name="ShortParamBox" MinHeight="36" Margin="0,8,0,0"
+                         VerticalContentAlignment="Center" />
+                <Button x:Name="ShortBrowse" Content="Gözat…" Margin="0,8,0,0"
+                        HorizontalAlignment="Left" Click="ShortBrowse_Click"
+                        Visibility="Collapsed" />
+            </StackPanel>
+        </Border>
+
+        <!-- Uzun basma -->
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock x:Name="LongHeader" Text="UZUN BASMA" Style="{StaticResource SectionHeader}" />
+                <ComboBox x:Name="LongAction"
+                          SelectionChanged="LongAction_SelectionChanged" />
+                <TextBox x:Name="LongParamBox" MinHeight="36" Margin="0,8,0,0"
+                         VerticalContentAlignment="Center" />
+                <Button x:Name="LongBrowse" Content="Gözat…" Margin="0,8,0,0"
+                        HorizontalAlignment="Left" Click="LongBrowse_Click"
+                        Visibility="Collapsed" />
+            </StackPanel>
+        </Border>
+
+        <TextBlock Margin="2,14,0,0" FontSize="11" Foreground="{DynamicResource FgMuted}"
+                   TextWrapping="Wrap"
+                   Text="Metin gönder: düğmeye basınca yazılacak düz metin (ör. 001, ad-soyad, e-posta). Tuş kombinasyonu: Ctrl+C, Ctrl+Shift+T, Alt+F4, Win+D. Uygulama başlatmada tam yol girin (ör. C:\Windows\notepad.exe) veya Gözat ile seçin." />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+            <Button Content="İptal" Width="90" Click="Cancel_Click" />
+            <Button Content="Kaydet" Width="110" Margin="10,0,0,0"
+                    Style="{StaticResource AccentButton}" Click="Save_Click" />
+        </StackPanel>
+    </StackPanel>
+</Window>

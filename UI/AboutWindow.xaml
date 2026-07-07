@@ -1,0 +1,51 @@
+<Window x:Class="MouseFlow.UI.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MouseFlow Hakkında" Width="430" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="{DynamicResource WindowBg}"
+        Icon="/MouseFlow;component/Assets/app.ico">
+
+    <StackPanel Margin="26">
+        <!-- Kimlik -->
+        <StackPanel Orientation="Horizontal">
+            <Image Source="/MouseFlow;component/Assets/app.ico" Width="54" Height="54" />
+            <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                <TextBlock Text="MouseFlow" FontSize="24" FontWeight="Bold" />
+                <TextBlock x:Name="VersionText" Foreground="{DynamicResource FgMuted}"
+                           FontSize="12" />
+            </StackPanel>
+        </StackPanel>
+
+        <TextBlock Margin="0,16,0,0" TextWrapping="Wrap"
+                   Foreground="{DynamicResource FgSecondary}"
+                   Text="Uygulamaya özel fare düğmesi yeniden eşleme aracı. Sol/sağ/orta ve yan düğmelere; kısa ve uzun basmaya ayrı eylemler atayın, aktif uygulamaya göre profiller otomatik değişsin. Tamamen yerel çalışır." />
+
+        <!-- V9Soft logo kartı -->
+        <Border Margin="0,18,0,0" Background="White" CornerRadius="10" Padding="16"
+                BorderBrush="{DynamicResource Border}" BorderThickness="1">
+            <Image x:Name="LogoImage" Source="/MouseFlow;component/Assets/v9soft.png"
+                   Height="70" Cursor="Hand" MouseLeftButtonUp="Logo_Click"
+                   HorizontalAlignment="Center" ToolTip="https://v9soft.com" />
+        </Border>
+
+        <TextBlock Margin="0,16,0,0" HorizontalAlignment="Center">
+            <Run Text="Geliştirici: " Foreground="{DynamicResource FgSecondary}" />
+            <Hyperlink NavigateUri="https://v9soft.com" RequestNavigate="Hyperlink_RequestNavigate"
+                       Foreground="{DynamicResource Accent}" TextDecorations="{x:Null}">
+                <Run Text="V9Soft" FontWeight="Bold" />
+            </Hyperlink>
+            <Run Text=" — Emrah GÜMRÜK" Foreground="{DynamicResource FgSecondary}" />
+        </TextBlock>
+
+        <TextBlock Margin="0,4,0,0" HorizontalAlignment="Center" FontSize="12">
+            <Hyperlink NavigateUri="https://v9soft.com" RequestNavigate="Hyperlink_RequestNavigate"
+                       Foreground="{DynamicResource Accent}">
+                <Run Text="v9soft.com" />
+            </Hyperlink>
+        </TextBlock>
+
+        <Button Content="Kapat" Width="110" HorizontalAlignment="Center" Margin="0,20,0,0"
+                Style="{StaticResource AccentButton}" Click="Close_Click" IsDefault="True" />
+    </StackPanel>
+</Window>

@@ -1,0 +1,11 @@
+# .NET derleme çıktıları
+bin/
+obj/
+
+# Kullanıcı / IDE
+.vs/
+*.user
+*.suo
+
+# Yayınlama
+publish/

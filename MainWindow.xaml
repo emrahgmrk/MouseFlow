@@ -1,0 +1,199 @@
+<Window x:Class="MouseFlow.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MouseFlow" Height="620" Width="940"
+        MinHeight="500" MinWidth="800"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowBg}"
+        Icon="/MouseFlow;component/Assets/app.ico">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- ================= SOL PANEL ================= -->
+        <Border Grid.Column="0" Background="{DynamicResource PanelBg}"
+                BorderBrush="{DynamicResource Border}" BorderThickness="0,0,1,0">
+            <Grid Margin="16">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Marka başlığı -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,4">
+                    <Image Source="/MouseFlow;component/Assets/app.ico" Width="30" Height="30" />
+                    <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="MouseFlow" FontSize="17" FontWeight="Bold" />
+                        <TextBlock Text="Fare Yeniden Eşleyici" FontSize="10"
+                                   Foreground="{DynamicResource FgMuted}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Aktif profil göstergesi -->
+                <Border Grid.Row="1" Style="{StaticResource Card}" Padding="10,8" Margin="0,10,0,14">
+                    <StackPanel>
+                        <TextBlock Text="AKTİF PROFİL" Style="{StaticResource SectionHeader}" Margin="0,0,0,3" />
+                        <TextBlock x:Name="ActiveProfileText" Text="—" FontWeight="SemiBold"
+                                   TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Profil listesi -->
+                <DockPanel Grid.Row="2">
+                    <TextBlock DockPanel.Dock="Top" Text="PROFİLLER"
+                               Style="{StaticResource SectionHeader}" />
+                    <ListBox x:Name="ProfileListBox" Style="{StaticResource ProfileList}"
+                             ItemContainerStyle="{StaticResource ProfileItem}"
+                             SelectionChanged="ProfileListBox_SelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold"
+                                               TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding TargetProcess}" FontSize="11"
+                                               Foreground="{DynamicResource FgMuted}"
+                                               TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+
+                <!-- Profil işlemleri -->
+                <Grid Grid.Row="3" Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Content="+ Yeni Profil"
+                            Style="{StaticResource AccentButton}" Click="NewProfile_Click" />
+                    <Button Grid.Column="2" Content="Sil"
+                            Click="DeleteProfile_Click" />
+                </Grid>
+
+                <!-- Alt: içe/dışa aktar + ayarlar / hakkında + kredi -->
+                <StackPanel Grid.Row="4" Margin="0,14,0,0">
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Button Grid.Column="0" Content="İçe Aktar" Click="Import_Click" />
+                        <Button Grid.Column="2" Content="Dışa Aktar" Click="Export_Click" />
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Button Grid.Column="0" Content="⚙ Ayarlar" Click="Settings_Click" />
+                        <Button Grid.Column="2" Content="Hakkında" Click="About_Click" />
+                    </Grid>
+                    <TextBlock Margin="2,10,0,0" FontSize="11"
+                               Foreground="{DynamicResource FgMuted}">
+                        <Run Text="© V9Soft — Emrah GÜMRÜK" />
+                    </TextBlock>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ================= SAĞ İÇERİK ================= -->
+        <Grid Grid.Column="1" Margin="24,20,24,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Üst şerit: profil adı + etkin anahtarı -->
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBox x:Name="ProfileNameBox" FontSize="20" FontWeight="Bold"
+                             Background="Transparent" BorderThickness="0" Padding="0"
+                             LostFocus="ProfileName_LostFocus" />
+                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <TextBlock Text="Uygulama (süreç adı):" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource FgSecondary}" FontSize="12" />
+                        <TextBox x:Name="TargetProcessBox" Width="200" Margin="8,0,0,0"
+                                 MinHeight="32" FontSize="12"
+                                 ToolTip="Örn. chrome, notepad, code. Boş veya * = varsayılan (tüm uygulamalar)."
+                                 LostFocus="TargetProcess_LostFocus" />
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                    <TextBlock Text="Etkin" VerticalAlignment="Center" Margin="0,0,10,0"
+                               Foreground="{DynamicResource FgSecondary}" />
+                    <ToggleButton x:Name="EnableToggle" Style="{StaticResource ToggleSwitch}"
+                                  Checked="EnableToggle_Changed" Unchecked="EnableToggle_Changed" />
+                </StackPanel>
+            </Grid>
+
+            <Border Grid.Row="1" Height="1" Background="{DynamicResource Border}"
+                    Margin="0,16,0,16" />
+
+            <!-- Düğme haritası kartları -->
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="ButtonCards">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Grid.Column="0" Width="46" Height="46"
+                                            CornerRadius="10" Background="{DynamicResource ControlBg}"
+                                            VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Glyph}" FontSize="22"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center" />
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding ButtonLabel}" FontSize="15"
+                                                   FontWeight="SemiBold" />
+                                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                            <TextBlock Text="Kısa: " Foreground="{DynamicResource FgMuted}"
+                                                       FontSize="12" />
+                                            <TextBlock Text="{Binding ShortText}"
+                                                       Foreground="{DynamicResource FgSecondary}"
+                                                       FontSize="12" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                            <TextBlock Text="Uzun: " Foreground="{DynamicResource FgMuted}"
+                                                       FontSize="12" />
+                                            <TextBlock Text="{Binding LongText}"
+                                                       Foreground="{DynamicResource FgSecondary}"
+                                                       FontSize="12" />
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <Button Grid.Column="2" Content="Düzenle"
+                                            VerticalAlignment="Center"
+                                            Click="EditMapping_Click" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>
